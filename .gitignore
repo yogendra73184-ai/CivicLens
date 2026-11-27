@@ -1,0 +1,63 @@
+# Environment files: keep templates, ignore all local and deployment values.
+.env
+.env.*
+**/.env
+**/.env.*
+*.env
+**/*.env
+/.envrc
+**/.envrc
+!.env.example
+!**/.env.example
+
+# Dependencies and generated build output.
+node_modules/
+**/node_modules/
+frontend/dist/
+backend/dist/
+**/build/
+coverage/
+**/coverage/
+.vite/
+**/.vite/
+.cache/
+**/.cache/
+
+# Runtime uploads and logs.
+/backend/uploads/**
+!/backend/uploads/.gitkeep
+*.log
+logs/
+**/logs/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Local databases, credentials, keys, and private configuration.
+*.db
+*.sqlite
+*.sqlite3
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+*.jks
+*.keystore
+credentials*.json
+service-account*.json
+secrets/
+**/secrets/
+.npmrc
+**/.npmrc
+.aws/
+**/.aws/
+.ssh/
+**/.ssh/
+
+# OS and editor artifacts.
+.DS_Store
+Thumbs.db
+*.swp
+*.swo

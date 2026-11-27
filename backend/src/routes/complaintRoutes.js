@@ -1,0 +1,14 @@
+import { Router } from 'express';
+import { protect, requireAdmin } from '../middleware/auth.js';
+import { upload } from '../middleware/upload.js';
+import { listComplaints, createComplaint, updateComplaint, deleteComplaint, getStats, listUsers, updateUserRole } from '../controllers/complaintController.js';
+const router = Router();
+router.use(protect);
+router.get('/', listComplaints);
+router.post('/', upload.single('image'), createComplaint);
+router.get('/stats', requireAdmin, getStats);
+router.get('/users', requireAdmin, listUsers);
+router.patch('/users/:id/role', requireAdmin, updateUserRole);
+router.patch('/:id/status', requireAdmin, updateComplaint);
+router.delete('/:id', requireAdmin, deleteComplaint);
+export default router;

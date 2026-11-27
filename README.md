@@ -114,6 +114,10 @@ The backend follows an MVC-style layout: routes map REST paths to controllers, c
 
 The API health route returns HTTP 200 while the service is running. Its JSON status is `ok` when MongoDB is connected and `degraded` when it is not. Data endpoints return HTTP 503 until the database connection is available.
 
+### Deploying the API on Render
+
+For a Render Web Service using the repository root as its root directory, use `npm install --prefix backend` as the build command and `npm start` as the start command. The root start script delegates to `backend/src/server.js`; that server listens on Render's `PORT`. Configure `MONGODB_URI`, `JWT_SECRET`, `JWT_EXPIRES_IN`, and `CLIENT_URL` in Render's environment settings. Set the health check path to `/api/health`. The `/` route also returns the service and MongoDB state.
+
 To override the frontend API base URL, create `frontend/.env` and set `VITE_API_URL`, such as `VITE_API_URL=http://localhost:5000/api`. The default is `http://localhost:5000/api`.
 
 ## Environment variables
@@ -151,7 +155,7 @@ Replace the example email and password with values you choose locally. This scri
 
 ## API overview
 
-All routes are rooted at `/api`. Protected routes require `Authorization: Bearer <token>`.
+API routes are rooted at `/api`; the unprefixed `GET /` endpoint also returns the service health payload. Protected routes require `Authorization: Bearer <token>`.
 
 | Method | Endpoint | Access | Description |
 |---|---|---|---|
@@ -174,6 +178,7 @@ Report statuses are `Submitted`, `In Review`, `In Progress`, `Resolved`, and `Re
 | Location | Command | Purpose |
 |---|---|---|
 | Root | `npm run dev` | Run frontend and backend development servers together |
+| Root | `npm start` | Start the backend using Render's `PORT` |
 | Root | `npm test` | Run backend and frontend test suites |
 | Root | `npm run build` | Build the frontend production bundle |
 | Backend | `npm run dev --prefix backend` | Run the API with nodemon |
